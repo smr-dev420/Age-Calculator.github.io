@@ -1,0 +1,117 @@
+ body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #08033d, #02532e);
+            text-align: center;
+            padding: 50px;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: #097394;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 8px 20px rgba(7, 247, 79, 0.3);
+            max-width: 500px;
+            margin: auto;
+            position: relative;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            color: #f74b4e;
+            position: relative;
+            display: inline-block;
+            padding: 15px 30px;
+            font-size: 36px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            z-index: 1;
+        }
+
+        h1::before {
+            content: "";
+            background: url("https://cdn-icons-png.flaticon.com/512/2927/2927347.png") no-repeat center;
+            background-size: 80px 80px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100px;
+            height: 100px;
+            transform: translate(-50%, -50%);
+            opacity: 0.25;
+            z-index: -1;
+        }
+
+        input {
+            padding: 15px;
+            font-size: 18px;
+            border-radius: 15px;
+            border: 5px solid #e95050;
+            width: 80%;
+            margin-top: 10px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #0e4906;
+            box-shadow: 0 0 8px rgba(255, 111, 97, 0.6);
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 12px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 15px;
+            background: #ff6f61;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ff4757;
+            transform: scale(1.05);
+        }
+
+        .result {
+            margin-top: 25px;
+            font-size: 22px;
+            color: #0aef4f;
+            font-weight: bold;
+            animation: pop 0.5s ease;
+        }
+
+        #countdown {
+            margin-top: 15px;
+            font-size: 20px;
+            color: #ffeb3b;
+            font-weight: bold;
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Age Counter</title>
+  <link rel="stylesheet" href="stylesheet.css">
+</head>
+
+<body>
+  <div class="container">
+    <h1> Age Counter</h1>
+
+    <input type="date" id="dob">
+    <br>
+    <button onclick="calculateAge()">Check Age</button>
+    <button onclick="resetForm()">Reset</button>
+
+    <div class="result" id="result"></div>
+    <div class="result" id="birthday"></div>
+    <div class="result" id="dayofweek"></div>
+    <div id="countdown"></div>
+  </div>
+
+  <script>
+    let countdownInterval;
+    let ageInterval;
+
+    function calculateAge() {
+      const dob = document.getElementById("dob").value;
+      if (!dob) {
+        document.getElementById("result").innerText = "⚠️ Please select your date of birth!";
+        return;
+      }
+
+      const birthDate = new Date(dob);
+
+      // Clear old intervals
+      clearInterval(countdownInterval);
+      clearInterval(ageInterval);
+
+      // Function to update age live
+      function updateAge() {
+        const now = new Date();
+        let diff = now - birthDate;
+
+        let years = now.getFullYear() - birthDate.getFullYear();
+        let months = now.getMonth() - birthDate.getMonth();
+        let days = now.getDate() - birthDate.getDate();
+        let hours = now.getHours();
+        let minutes = now.getMinutes();
+        let seconds = now.getSeconds();
+
+        if (days < 0) {
+          months--;
+          days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        }
+
+        if (months < 0) {
+          years--;
+          months += 12;
+        }
+
+        document.getElementById("result").innerText =
+          `🎉 Your Age: ${years} Years, ${months} Months, ${days} Days, ` +
+          `${hours}h : ${minutes}m : ${seconds}s 🎉`;
+      }
+
+      // Update immediately
+      updateAge();
+
+      // Start live interval for age
+      ageInterval = setInterval(updateAge, 1000);
+
+      // Next Birthday
+      let today = new Date();
+      let nextBirthday = new Date(today.getFullYear(), birthDate.getMonth(), birthDate.getDate());
+      if (nextBirthday < today) {
+        nextBirthday.setFullYear(today.getFullYear() + 1);
+      }
+
+      let diffDays = nextBirthday - today;
+      let daysLeft = Math.ceil(diffDays / (1000 * 60 * 60 * 24));
+      document.getElementById("birthday").innerText =
+        `🎂 Your Next Birthday is in ${daysLeft} Days!`;
+
+      // Day of Birth
+      const daysOfWeek = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const dayName = daysOfWeek[birthDate.getDay()];
+      document.getElementById("dayofweek").innerText =
+        `📅 You were born on a ${dayName}`;
+
+      // Live Countdown Timer
+      countdownInterval = setInterval(() => {
+        let now = new Date().getTime();
+        let distance = nextBirthday.getTime() - now;
+
+        if (distance <= 0) {
+          clearInterval(countdownInterval);
+          document.getElementById("countdown").innerText = "🎉 Happy Birthday! 🎉";
+          return;
+        }
+
+        let d = Math.floor(distance / (1000 * 60 * 60 * 24));
+        let h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        let m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        let s = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("countdown").innerText =
+          `⏳ ${d}d : ${h}h : ${m}m : ${s}s`;
+      }, 1000);
+    }
+
+    function resetForm() {
+      document.getElementById("dob").value = "";
+      document.getElementById("result").innerText = "";
+      document.getElementById("birthday").innerText = "";
+      document.getElementById("dayofweek").innerText = "";
+      document.getElementById("countdown").innerText = "";
+      clearInterval(countdownInterval);
+      clearInterval(ageInterval);
+    }
+  </script>
+</body>
+
+</html>
